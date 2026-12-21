@@ -11,7 +11,7 @@ export const AGENCY = {
       'We craft premium Android, iOS & Web applications that scale with your business.',
     description:
       'goHighTech is a full-service IT agency specializing in building cutting-edge mobile and web applications. From idea to App Store, we turn your vision into a digital product that users love.',
-    email: 'hello@gohightech.in',
+    email: 'rockajm@gmail.com',
     phone: '+91-7066064461',
     location: 'Pune, Maharashtra, India',
     founded: '2024',
