@@ -190,6 +190,26 @@ export const AGENCY = {
   // ─── Portfolio / Work ──────────────────────────────────────────────────
   work: [
     {
+      title: 'TableLane',
+      category: 'SaaS Platform',
+      tags: ['Next.js', 'React 19', 'Cloudflare Workers', 'Supabase', 'React Native'],
+      description:
+        'Multi-tenant restaurant platform: table QR ordering, kitchen display (KDS), counter tokens, POS billing with GST invoicing, offline orders and an Android app that prints to receipt printers.',
+      metrics: ['QR Table Ordering', 'Kitchen Display', 'GST Billing & POS'],
+      color: 'from-orange-500 to-red-600',
+      icon: '🍽️',
+    },
+    {
+      title: 'Hornet',
+      category: 'SaaS Platform',
+      tags: ['React', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
+      description:
+        'Multi-tenant SaaS for two-wheeler service workshops: job cards, appointments, parts stock, GST billing, payments, WhatsApp reminders and reports, with a Super Admin console for plans and licences.',
+      metrics: ['Multi-Tenant SaaS', 'Job Cards & Inventory', 'WhatsApp Reminders'],
+      color: 'from-yellow-400 to-amber-600',
+      icon: '🏍️',
+    },
+    {
       title: '!t junct!on',
       category: 'Website',
       tags: ['Web Design', 'Responsive', 'Netlify'],

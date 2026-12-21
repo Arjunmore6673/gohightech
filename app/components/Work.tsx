@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { AGENCY } from '@/data/agency';
 
-const CATEGORIES = ['All', 'Web & Mobile', 'Web App', 'Mobile App', 'Full-Stack'];
+const CATEGORIES = ['All', 'SaaS Platform', 'Web & Mobile', 'Web App', 'Mobile App', 'Full-Stack'];
 
 export default function Work() {
   const [filter, setFilter] = useState('All');
