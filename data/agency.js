@@ -25,6 +25,7 @@ export const AGENCY = {
 
   // ─── Navigation ──────────────────────────────────────────────────────────
   nav: [
+    { label: 'Products', href: '#products' },
     { label: 'Services', href: '#services' },
     { label: 'Why Us', href: '#why-us' },
     { label: 'Our Work', href: '#work' },
@@ -187,28 +188,54 @@ export const AGENCY = {
     },
   ],
 
+  // ─── Flagship Products (built & owned by goHighTech) ────────────────────
+  products: [
+    {
+      id: 'tablelane',
+      name: 'TableLane',
+      icon: '🍽️',
+      tagline: 'Run your whole restaurant from one screen.',
+      audience: 'Restaurants · Cafés · Messes · Food counters',
+      description:
+        'A complete restaurant operating system: guests order from a table QR, the kitchen cooks from a live display, and billing, GST and reports run themselves.',
+      features: [
+        'Table QR ordering & captain app',
+        'Kitchen display (KDS) with alerts',
+        'Counter tokens & quick-order till',
+        'POS billing, split bills & GST invoices',
+        'Works offline, prints to receipt printers',
+        'Mess mode: meal cards & khata',
+      ],
+      stack: ['Next.js', 'React 19', 'Cloudflare', 'Supabase', 'React Native'],
+      color: 'from-orange-500 to-red-600',
+      glow: 'shadow-orange-500/20',
+      accent: 'text-orange-300',
+    },
+    {
+      id: 'hornet',
+      name: 'Hornet',
+      icon: '🏍️',
+      tagline: 'The service-center software bike workshops have been waiting for.',
+      audience: 'Two-wheeler workshops · Multi-branch service centers',
+      description:
+        'Multi-tenant SaaS that takes a workshop from front desk to final invoice: job cards, mechanics, parts stock, GST billing and automatic WhatsApp reminders.',
+      features: [
+        'Job cards & appointment booking',
+        'Mechanic assignment & work tracking',
+        'Parts inventory across branches',
+        'GST billing & online payments',
+        'WhatsApp service reminders',
+        'Owner reports & role-based access',
+      ],
+      stack: ['React', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
+      color: 'from-yellow-400 to-amber-600',
+      glow: 'shadow-amber-500/20',
+      accent: 'text-amber-300',
+    },
+  ],
+
   // ─── Portfolio / Work ──────────────────────────────────────────────────
   work: [
-    {
-      title: 'TableLane',
-      category: 'SaaS Platform',
-      tags: ['Next.js', 'React 19', 'Cloudflare Workers', 'Supabase', 'React Native'],
-      description:
-        'Multi-tenant restaurant platform: table QR ordering, kitchen display (KDS), counter tokens, POS billing with GST invoicing, offline orders and an Android app that prints to receipt printers.',
-      metrics: ['QR Table Ordering', 'Kitchen Display', 'GST Billing & POS'],
-      color: 'from-orange-500 to-red-600',
-      icon: '🍽️',
-    },
-    {
-      title: 'Hornet',
-      category: 'SaaS Platform',
-      tags: ['React', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
-      description:
-        'Multi-tenant SaaS for two-wheeler service workshops: job cards, appointments, parts stock, GST billing, payments, WhatsApp reminders and reports, with a Super Admin console for plans and licences.',
-      metrics: ['Multi-Tenant SaaS', 'Job Cards & Inventory', 'WhatsApp Reminders'],
-      color: 'from-yellow-400 to-amber-600',
-      icon: '🏍️',
-    },
     {
       title: '!t junct!on',
       category: 'Website',

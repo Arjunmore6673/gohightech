@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { AGENCY } from '@/data/agency';
 
-const CATEGORIES = ['All', 'SaaS Platform', 'Web & Mobile', 'Web App', 'Mobile App', 'Full-Stack'];
+// Tabs come from the data, so every project's category always has a filter.
+const CATEGORIES = ['All', ...Array.from(new Set(AGENCY.work.map((w) => w.category)))];
 
 export default function Work() {
   const [filter, setFilter] = useState('All');
@@ -54,6 +55,7 @@ export default function Work() {
           {filtered.map((project) => (
             <div
               key={project.title}
+              data-category={project.category}
               id={`work-card-${project.title.toLowerCase().replace(/\s+/g, '-')}`}
               className="group bg-white/[0.03] border border-white/8 rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-500/5"
             >
@@ -88,7 +90,7 @@ export default function Work() {
                 </div>
 
                 {/* Tech tags */}
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 mb-1">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
@@ -98,9 +100,31 @@ export default function Work() {
                     </span>
                   ))}
                 </div>
+
+                {'url' in project && project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-300 hover:text-violet-200 transition-colors"
+                  >
+                    Visit live site <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
           ))}
+        </div>
+
+        {/* CTA */}
+        <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+          <p className="text-white/60">Want results like these for your business?</p>
+          <a
+            href="#contact"
+            className="px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-semibold text-sm hover:opacity-90 hover:scale-105 transition-all duration-200 shadow-lg shadow-violet-500/20"
+          >
+            Get a Free Quote →
+          </a>
         </div>
       </div>
     </section>

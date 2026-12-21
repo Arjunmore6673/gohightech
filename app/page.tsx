@@ -1,5 +1,7 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Products from './components/Products';
+import WhatsAppButton from './components/WhatsAppButton';
 import Services from './components/Services';
 import WhyUs from './components/WhyUs';
 import Work from './components/Work';
@@ -14,6 +16,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Products />
         <Services />
         <WhyUs />
         <Work />
@@ -22,6 +25,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

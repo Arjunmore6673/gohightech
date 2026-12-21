@@ -135,10 +135,10 @@ export default function Hero() {
           </button>
           <button
             id="hero-cta-secondary"
-            onClick={() => scrollToSection('#work')}
+            onClick={() => scrollToSection("#products")}
             className="px-8 py-4 text-white/80 font-semibold rounded-2xl text-base border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all duration-200 backdrop-blur-sm"
           >
-            View Our Work
+            See Our Products
           </button>
         </div>
 

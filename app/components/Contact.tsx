@@ -2,21 +2,46 @@
 
 import { useState } from 'react';
 import { AGENCY } from '@/data/agency';
+import { whatsappLink } from '@/app/lib/whatsapp';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', service: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sent'>('idle');
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const serviceLabel = (id: string) => {
+    const service = AGENCY.services.find((s) => s.id === id);
+    if (service) return service.title;
+    const product = AGENCY.products.find((p) => `demo-${p.id}` === id);
+    if (product) return `Demo of ${product.name}`;
+    return 'Other / Not sure';
+  };
+
+  const enquiryText = () =>
+    [
+      'Hi goHighTech, I have a project enquiry.',
+      '',
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Interested in: ${serviceLabel(form.service)}`,
+      '',
+      form.message,
+    ].join('\n');
+
+  const mailtoHref = () =>
+    `mailto:${AGENCY.brand.email}?subject=${encodeURIComponent(
+      `Project enquiry from ${form.name}`,
+    )}&body=${encodeURIComponent(enquiryText())}`;
+
+  // No backend: hand the enquiry to WhatsApp with everything pre-filled.
+  // Opened synchronously inside the submit handler so popup blockers allow it.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('sending');
-    // Simulated submission — wire up to your backend / EmailJS / Formspree
-    await new Promise((r) => setTimeout(r, 1500));
+    window.open(whatsappLink(enquiryText()), '_blank', 'noopener,noreferrer');
     setStatus('sent');
   };
 
@@ -138,8 +163,16 @@ export default function Contact() {
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                <p className="text-white/50">We will get back to you within 24 hours.</p>
+                <h3 className="text-2xl font-bold text-white mb-2">Almost done: tap Send in WhatsApp</h3>
+                <p className="text-white/50 max-w-sm mx-auto">
+                  Your enquiry is filled in on WhatsApp. Send it and we will reply within 24 hours.
+                </p>
+                <p className="text-white/40 text-sm mt-4">
+                  WhatsApp didn&apos;t open, or prefer email?{' '}
+                  <a href={mailtoHref()} className="text-violet-300 underline underline-offset-2 hover:text-violet-200">
+                    Send it by email instead
+                  </a>
+                </p>
                 <button
                   onClick={() => { setStatus('idle'); setForm({ name: '', email: '', service: '', message: '' }); }}
                   className="mt-6 px-6 py-2.5 rounded-xl bg-violet-600/20 text-violet-300 text-sm font-medium hover:bg-violet-600/30 transition-colors"
@@ -202,6 +235,11 @@ export default function Contact() {
                         {s.title}
                       </option>
                     ))}
+                    {AGENCY.products.map((p) => (
+                      <option key={p.id} value={`demo-${p.id}`} className="bg-[#0b0b16]">
+                        Demo of {p.name}
+                      </option>
+                    ))}
                     <option value="other" className="bg-[#0b0b16]">Other / Not Sure</option>
                   </select>
                 </div>
@@ -225,23 +263,13 @@ export default function Contact() {
                 <button
                   id="contact-submit"
                   type="submit"
-                  disabled={status === 'sending'}
                   className="w-full py-4 bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-semibold rounded-xl hover:opacity-90 hover:scale-[1.02] transition-all duration-200 shadow-2xl shadow-violet-500/30 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  {status === 'sending' ? (
-                    <>
-                      <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-                      </svg>
-                      Sending...
-                    </>
-                  ) : (
-                    'Send Message →'
-                  )}
+                  Send via WhatsApp →
                 </button>
 
                 <p className="text-center text-white/30 text-xs">
-                  No spam. We reply within 24 hours. 100% free consultation.
+                  Opens WhatsApp with your message ready. We reply within 24 hours. Free consultation.
                 </p>
               </form>
             )}
