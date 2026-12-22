@@ -1,5 +1,6 @@
 'use client';
 
+import SectionHeader from './SectionHeader';
 import { useState } from 'react';
 import { AGENCY } from '@/data/agency';
 import { whatsappLink } from '@/app/lib/whatsapp';
@@ -46,23 +47,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-[#0b0b16] py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-sm font-medium mb-4">
-            Get In Touch
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Start Your{' '}
-            <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
-              Project
-            </span>
-          </h2>
-          <p className="max-w-xl mx-auto text-white/50 text-lg">
-            Tell us about your idea. We will get back to you within 24 hours with a free consultation.
-          </p>
-        </div>
+    <section id="contact" className="border-y border-white/5 bg-[#0b0a14] py-24 lg:py-32">
+      <div className="wrap">
+        <SectionHeader eyebrow="Get In Touch" title="Let’s start your" accent="project.">
+          Tell us about your idea. We will get back to you within 24 hours with a free consultation.
+        </SectionHeader>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Contact info */}
@@ -120,7 +109,7 @@ export default function Contact() {
 
             {/* FAQ */}
             <div>
-              <h3 className="text-xl font-bold text-white mb-4">Frequently Asked</h3>
+              <h3 className="text-xl font-display font-bold text-white mb-4">Frequently Asked</h3>
               <div className="space-y-3">
                 {AGENCY.faq.slice(0, 4).map((item, i) => (
                   <div
@@ -155,7 +144,7 @@ export default function Contact() {
           </div>
 
           {/* Contact form */}
-          <div className="bg-white/[0.03] border border-white/8 rounded-3xl p-8 lg:p-10">
+          <div className="rounded-[2rem] border border-white/10 bg-linear-to-b from-violet-500/10 to-white/[0.02] p-6 sm:p-8 lg:p-10">
             {status === 'sent' ? (
               <div className="text-center py-12">
                 <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center mx-auto mb-4">
@@ -163,7 +152,7 @@ export default function Contact() {
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">Almost done: tap Send in WhatsApp</h3>
+                <h3 className="text-2xl font-display font-bold text-white mb-2">Almost done: tap Send in WhatsApp</h3>
                 <p className="text-white/50 max-w-sm mx-auto">
                   Your enquiry is filled in on WhatsApp. Send it and we will reply within 24 hours.
                 </p>
@@ -182,7 +171,7 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                <h3 className="text-xl font-bold text-white mb-6">Get a Free Quote</h3>
+                <h3 className="text-xl font-display font-bold text-white mb-6">Get a Free Quote</h3>
 
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
@@ -197,7 +186,7 @@ export default function Contact() {
                       value={form.name}
                       onChange={handleChange}
                       placeholder="Rahul Sharma"
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-violet-500/50 focus:bg-white/8 transition-all duration-200"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-lime/60 focus:bg-white/8 transition-all duration-200"
                     />
                   </div>
                   <div>
@@ -212,7 +201,7 @@ export default function Contact() {
                       value={form.email}
                       onChange={handleChange}
                       placeholder="rahul@company.com"
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-violet-500/50 focus:bg-white/8 transition-all duration-200"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-lime/60 focus:bg-white/8 transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -227,7 +216,7 @@ export default function Contact() {
                     required
                     value={form.service}
                     onChange={handleChange}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/50 transition-all duration-200 appearance-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-lime/60 transition-all duration-200 appearance-none"
                   >
                     <option value="" className="bg-[#0b0b16]">Select a service...</option>
                     {AGENCY.services.map((s) => (
@@ -256,14 +245,14 @@ export default function Contact() {
                     value={form.message}
                     onChange={handleChange}
                     placeholder="Tell us about your project — platform, features, timeline, budget..."
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-violet-500/50 focus:bg-white/8 transition-all duration-200 resize-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-lime/60 focus:bg-white/8 transition-all duration-200 resize-none"
                   />
                 </div>
 
                 <button
                   id="contact-submit"
                   type="submit"
-                  className="w-full py-4 bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-semibold rounded-xl hover:opacity-90 hover:scale-[1.02] transition-all duration-200 shadow-2xl shadow-violet-500/30 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="btn-primary w-full py-4!"
                 >
                   Send via WhatsApp →
                 </button>

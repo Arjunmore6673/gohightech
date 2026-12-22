@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
+import { Bricolage_Grotesque, Geist } from 'next/font/google';
 import './globals.css';
 
 const geist = Geist({
   variable: '--font-geist-sans',
+  subsets: ['latin'],
+  display: 'swap',
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: '--font-bricolage',
   subsets: ['latin'],
   display: 'swap',
 });
@@ -50,8 +56,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-[#080810] text-white antialiased">
+    <html lang="en" className={`${geist.variable} ${bricolage.variable} h-full`}>
+      <body className="min-h-full flex flex-col text-white antialiased">
         {children}
       </body>
     </html>

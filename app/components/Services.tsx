@@ -1,5 +1,6 @@
 'use client';
 
+import SectionHeader from './SectionHeader';
 import { JSX, useState } from 'react';
 import { AGENCY } from '@/data/agency';
 
@@ -42,39 +43,24 @@ export default function Services() {
   const [active, setActive] = useState<string | null>(null);
 
   return (
-    <section id="services" className="bg-[#080810] py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section header */}
-        <div className="text-center mb-16 lg:mb-20">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-sm font-medium mb-4">
-            What We Do
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Our{' '}
-            <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
-              Services
-            </span>
-          </h2>
-          <p className="max-w-2xl mx-auto text-white/50 text-lg">
-            End-to-end digital product development — from the first wireframe to production deployment.
-          </p>
-        </div>
+    <section id="services" className="py-24 lg:py-32">
+      <div className="wrap">
+        <SectionHeader eyebrow="What We Do" title="Services built to" accent="ship.">
+          End-to-end digital product development — from the first wireframe to production deployment.
+        </SectionHeader>
 
         {/* Services grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
           {AGENCY.services.map((svc) => (
             <div
               key={svc.id}
               id={`service-card-${svc.id}`}
               onClick={() => setActive(active === svc.id ? null : svc.id)}
-              className={`relative group cursor-pointer bg-white/[0.03] border rounded-2xl p-7 transition-all duration-300 hover:bg-white/[0.06] ${active === svc.id
-                  ? 'border-violet-500/50 shadow-lg shadow-violet-500/10'
-                  : 'border-white/8 hover:border-white/15'
-                }`}
+              className={`reveal card group cursor-pointer p-7 ${active === svc.id ? 'border-lime/50!' : ''}`}
             >
               {/* Badge */}
               {svc.badge && (
-                <span className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300 text-xs font-semibold border border-violet-500/30">
+                <span className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-lime text-ink text-xs font-bold">
                   {svc.badge}
                 </span>
               )}
@@ -87,7 +73,7 @@ export default function Services() {
               </div>
 
               {/* Title */}
-              <h3 className="text-xl font-bold text-white mb-2 group-hover:text-violet-300 transition-colors">
+              <h3 className="text-xl font-display font-bold text-white mb-2 group-hover:text-violet-300 transition-colors">
                 {svc.title}
               </h3>
               <p className="text-white/50 text-sm leading-relaxed mb-4">
@@ -96,7 +82,7 @@ export default function Services() {
 
               {/* Expandable features */}
               <div
-                className={`overflow-hidden transition-all duration-300 ${active === svc.id ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
+                className={`overflow-hidden transition-all duration-300 ${active === svc.id ? 'max-h-[30rem] opacity-100' : 'max-h-0 opacity-0'
                   }`}
               >
                 <p className="text-white/60 text-sm mb-4 leading-relaxed">{svc.description}</p>
@@ -110,12 +96,12 @@ export default function Services() {
                 </ul>
               </div>
 
-              <div className="mt-4 flex items-center gap-1 text-sm text-violet-400 font-medium group-hover:gap-2 transition-all">
+              <button type="button" aria-expanded={active === svc.id} className="mt-4 flex items-center gap-1 text-sm text-lime font-semibold group-hover:gap-2 transition-all">
                 {active === svc.id ? 'Show less' : 'Learn more'}
                 <span className={`transition-transform duration-200 ${active === svc.id ? 'rotate-90' : ''}`}>
                   →
                 </span>
-              </div>
+              </button>
             </div>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import SectionHeader from './SectionHeader';
 import { AGENCY } from '@/data/agency';
 import { JSX } from 'react';
 
@@ -37,59 +38,38 @@ const ICONS: Record<string, JSX.Element> = {
 
 export default function Process() {
   return (
-    <section id="process" className="bg-[#0b0b16] py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16 lg:mb-20">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-sm font-medium mb-4">
-            How We Work
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Our{' '}
-            <span className="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
-              Process
-            </span>
-          </h2>
-          <p className="max-w-xl mx-auto text-white/50 text-lg">
-            A proven 6-step process that keeps you in control and us accountable.
-          </p>
-        </div>
+    <section id="process" className="border-y border-white/5 bg-[#0b0a14] py-24 lg:py-32">
+      <div className="wrap">
+        <SectionHeader eyebrow="How We Work" title="Idea to launch in" accent="six steps.">
+          A proven process that keeps you in control and us accountable.
+        </SectionHeader>
 
         {/* Steps */}
         <div className="relative">
-          {/* Connecting line (desktop) */}
-          <div className="hidden lg:block absolute top-14 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {AGENCY.process.map((step, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {AGENCY.process.map((step) => (
               <div
                 key={step.step}
                 id={`process-step-${step.step}`}
-                className="relative group bg-white/[0.03] border border-white/8 rounded-2xl p-7 hover:bg-white/[0.06] hover:border-violet-500/30 transition-all duration-300 hover:-translate-y-1"
+                className="reveal card group p-7"
               >
                 {/* Step number */}
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600/30 to-cyan-600/30 border border-violet-500/20 flex items-center justify-center text-violet-300 group-hover:from-violet-600 group-hover:to-cyan-600 group-hover:text-white transition-all duration-300">
                     {ICONS[step.icon]}
                   </div>
-                  <span className="text-4xl font-black text-white/8 group-hover:text-white/15 transition-colors">
+                  <span className="ml-auto font-display text-6xl font-extrabold text-white/10 group-hover:text-lime/70 transition-colors">
                     {step.step}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">
+                <h3 className="text-lg font-display font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">
                   {step.title}
                 </h3>
                 <p className="text-white/50 text-sm leading-relaxed">
                   {step.desc}
                 </p>
 
-                {/* Step indicator dot */}
-                {i < AGENCY.process.length - 1 && (
-                  <div className="hidden lg:flex absolute -right-4 top-14 w-8 h-8 items-center justify-center z-10">
-                    <div className="w-2 h-2 bg-violet-500 rounded-full" />
-                  </div>
-                )}
               </div>
             ))}
           </div>

@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import TechMarquee from './components/TechMarquee';
 import Products from './components/Products';
 import WhatsAppButton from './components/WhatsAppButton';
 import Services from './components/Services';
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <TechMarquee />
         <Products />
         <Services />
         <WhyUs />

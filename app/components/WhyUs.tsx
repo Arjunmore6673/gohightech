@@ -1,3 +1,4 @@
+import SectionHeader from './SectionHeader';
 import { AGENCY } from '@/data/agency';
 import { JSX } from 'react';
 
@@ -47,43 +48,26 @@ const COLORS = [
 
 export default function WhyUs() {
   return (
-    <section id="why-us" className="bg-[#0b0b16] py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16 lg:mb-20">
-          <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-sm font-medium mb-4">
-              Why goHighTech
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-white leading-tight">
-              Engineering Excellence,{' '}
-              <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
-                Delivered.
-              </span>
-            </h2>
-          </div>
-          <div>
-            <p className="text-white/50 text-lg leading-relaxed">
-              We are not just developers — we are product engineers who care about
-              your users, your deadlines, and your success. Here is what sets us apart.
-            </p>
-          </div>
-        </div>
+    <section id="why-us" className="border-y border-white/5 bg-[#0b0a14] py-24 lg:py-32">
+      <div className="wrap">
+        <SectionHeader eyebrow="Why goHighTech" title="Engineering excellence," accent="delivered.">
+          We are not just developers — we are product engineers who care about your users, your deadlines, and your success.
+        </SectionHeader>
 
         {/* Why Us grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {AGENCY.whyUs.map((item, i) => (
             <div
               key={item.title}
               id={`why-us-${i}`}
-              className="group bg-white/[0.03] border border-white/8 rounded-2xl p-7 hover:bg-white/[0.06] hover:border-white/15 transition-all duration-300 hover:-translate-y-1"
+              className={`reveal card group overflow-hidden p-7 ${i === 0 || i === 5 ? 'lg:col-span-2 bg-violet-500/10' : ''}`}
             >
               <div
                 className={`w-12 h-12 rounded-xl bg-gradient-to-br ${COLORS[i % COLORS.length]} flex items-center justify-center text-white mb-5 group-hover:scale-110 transition-transform duration-300 shadow-lg`}
               >
                 {ICONS[item.icon]}
               </div>
-              <h3 className="text-lg font-bold text-white mb-2 group-hover:text-violet-300 transition-colors">
+              <h3 className="text-xl font-display font-bold text-white mb-2 group-hover:text-violet-300 transition-colors">
                 {item.title}
               </h3>
               <p className="text-white/50 text-sm leading-relaxed">{item.desc}</p>
@@ -91,29 +75,6 @@ export default function WhyUs() {
           ))}
         </div>
 
-        {/* Tech Stack strip */}
-        <div className="mt-20">
-          <p className="text-center text-white/30 text-sm uppercase tracking-widest font-medium mb-8">
-            Technologies We Ship With
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-6">
-            {AGENCY.techStack.map((tech) => (
-              <div
-                key={tech.name}
-                className="group flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity duration-200"
-                title={tech.name}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={tech.icon}
-                  alt={tech.name}
-                  className="w-8 h-8 object-contain group-hover:scale-110 transition-transform duration-200"
-                />
-                <span className="text-xs text-white/50 font-medium">{tech.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

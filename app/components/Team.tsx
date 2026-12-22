@@ -1,24 +1,13 @@
+import SectionHeader from './SectionHeader';
 import { AGENCY } from '@/data/agency';
 
 export default function Team() {
   return (
-    <section id="team" className="bg-[#080810] py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-300 text-sm font-medium mb-4">
-            The Team
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Meet the{' '}
-            <span className="bg-gradient-to-r from-pink-400 to-violet-400 bg-clip-text text-transparent">
-              Builders
-            </span>
-          </h2>
-          <p className="max-w-xl mx-auto text-white/50 text-lg">
-            Senior engineers with real-world, production-grade experience.
-          </p>
-        </div>
+    <section id="team" className="py-24 lg:py-32">
+      <div className="wrap">
+        <SectionHeader eyebrow="The Team" title="Meet the" accent="builders.">
+          Senior engineers with real-world, production-grade experience.
+        </SectionHeader>
 
         {/* Team cards */}
         <div className="flex flex-wrap justify-center gap-8">
@@ -26,7 +15,7 @@ export default function Team() {
             <div
               key={member.name}
               id={`team-member-${member.name.toLowerCase().replace(/\s+/g, '-')}`}
-              className="group w-full max-w-sm bg-white/[0.03] border border-white/8 rounded-3xl p-8 hover:bg-white/[0.06] hover:border-violet-500/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-500/10 text-center"
+              className="reveal card group w-full max-w-md p-8 text-center"
             >
               {/* Avatar */}
               <div
@@ -36,7 +25,7 @@ export default function Team() {
               </div>
 
               {/* Info */}
-              <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
+              <h3 className="text-xl font-display font-bold text-white mb-1">{member.name}</h3>
               <p className="text-violet-400 text-sm font-semibold mb-4">{member.role}</p>
               <p className="text-white/50 text-sm leading-relaxed mb-6">{member.bio}</p>
 
@@ -78,7 +67,7 @@ export default function Team() {
             {AGENCY.testimonials.map((t) => (
               <div
                 key={t.author}
-                className="bg-white/[0.03] border border-white/8 rounded-2xl p-7 hover:bg-white/[0.06] transition-all duration-300"
+                className="reveal card p-7"
               >
                 {/* Stars */}
                 <div className="flex gap-0.5 mb-4">

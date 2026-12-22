@@ -10,26 +10,26 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#080810] border-t border-white/5">
+    <footer className="overflow-hidden border-t border-white/5">
       {/* CTA Banner */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-12">
-        <div className="relative overflow-hidden bg-gradient-to-r from-violet-600/20 via-purple-600/10 to-cyan-600/20 border border-violet-500/20 rounded-3xl px-8 sm:px-12 py-12 text-center mb-16">
+      <div className="wrap pt-16 pb-12">
+        <div className="reveal relative overflow-hidden rounded-[2rem] bg-linear-to-br from-violet-600 via-violet-700 to-indigo-900 px-8 sm:px-12 py-16 lg:py-20 text-center mb-16">
           <div className="absolute -top-20 -left-20 w-60 h-60 bg-violet-600/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-20 -right-20 w-60 h-60 bg-cyan-600/20 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10">
-            <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">
+            <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-4">
               Ready to Build Something{' '}
-              <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+              <span className="text-lime">
                 Great?
               </span>
             </h2>
-            <p className="text-white/50 text-lg mb-8 max-w-xl mx-auto">
+            <p className="text-white/75 text-lg mb-8 max-w-xl mx-auto">
               Let&rsquo;s turn your idea into a product that users love. Free consultation, no obligation.
             </p>
             <button
               id="footer-cta"
               onClick={() => scrollTo('#contact')}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-semibold rounded-2xl hover:opacity-90 hover:scale-105 transition-all duration-200 shadow-2xl shadow-violet-500/30"
+              className="btn-primary"
             >
               Start a Project Today
               <span>→</span>
@@ -154,13 +154,17 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/25 text-sm">
+          <p className="text-white/35 text-sm">
             © {year} {AGENCY.brand.domain}. All rights reserved.
           </p>
-          <p className="text-white/25 text-sm">
+          <p className="text-white/35 text-sm">
             Built with ♥ in Pune, India 🇮🇳
           </p>
         </div>
+
+        <p aria-hidden="true" className="select-none bg-linear-to-b from-white/15 to-transparent bg-clip-text pt-10 text-center font-display text-[14vw] xl:text-[11rem] font-extrabold leading-none tracking-tighter text-transparent">
+          goHighTech
+        </p>
       </div>
     </footer>
   );

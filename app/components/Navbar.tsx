@@ -3,113 +3,92 @@
 import { useState, useEffect } from 'react';
 import { AGENCY } from '@/data/agency';
 
+const slug = (label: string) => label.toLowerCase().replace(/\s+/g, '-');
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const close = () => setMenuOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#080810]/90 backdrop-blur-xl border-b border-white/5 shadow-2xl'
-          : 'bg-transparent'
-      }`}
-    >
-      <nav className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#"
-          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className="flex items-center gap-2 group"
-          id="nav-logo"
-        >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-violet-500/30 group-hover:scale-110 transition-transform duration-200">
-            <span className="text-white font-black text-sm">gH</span>
-          </div>
-          <span className="font-bold text-white text-lg tracking-tight">
-            go<span className="text-violet-400">High</span>Tech
-          </span>
-        </a>
-
-        {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-1">
-          {AGENCY.nav.map((item) => (
-            <li key={item.href}>
-              <button
-                id={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                onClick={() => handleNavClick(item.href)}
-                className="px-4 py-2 text-sm text-white/70 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200 font-medium"
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        {/* CTA */}
-        <div className="hidden md:flex items-center gap-3">
-          <button
-            id="nav-cta-contact"
-            onClick={() => handleNavClick('#contact')}
-            className="px-5 py-2.5 text-sm font-semibold bg-gradient-to-r from-violet-600 to-cyan-600 text-white rounded-xl hover:opacity-90 hover:scale-105 transition-all duration-200 shadow-lg shadow-violet-500/20"
-          >
-            Start a Project →
-          </button>
-        </div>
-
-        {/* Hamburger */}
-        <button
-          id="nav-menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-lg hover:bg-white/5 transition-colors"
-          aria-label="Toggle menu"
-        >
-          <span className={`w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <span className={`w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? 'opacity-0' : ''}`} />
-          <span className={`w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-        </button>
-      </nav>
-
-      {/* Mobile Menu */}
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          menuOpen ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'
-        } bg-[#080810]/95 backdrop-blur-xl border-t border-white/5`}
+        className={`mx-auto max-w-6xl rounded-[1.75rem] border transition-all duration-300 ${
+          scrolled || menuOpen
+            ? 'border-white/10 bg-[#0d0b18]/85 shadow-2xl shadow-black/40 backdrop-blur-xl'
+            : 'border-transparent'
+        }`}
       >
-        <ul className="px-6 py-4 flex flex-col gap-1">
-          {AGENCY.nav.map((item) => (
-            <li key={item.href}>
-              <button
-                id={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                onClick={() => handleNavClick(item.href)}
-                className="w-full text-left px-4 py-3 text-sm text-white/70 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200 font-medium"
-              >
-                {item.label}
-              </button>
+        <nav className="flex h-16 items-center justify-between pl-4 pr-3">
+          <a href="#" id="nav-logo" onClick={close} className="group flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime font-display text-sm font-extrabold text-ink transition-transform duration-300 group-hover:rotate-12">
+              gH
+            </span>
+            <span className="font-display text-xl font-extrabold tracking-tight text-white">
+              go<span className="text-lime">High</span>Tech
+            </span>
+          </a>
+
+          <ul className="hidden lg:flex items-center gap-1">
+            {AGENCY.nav.map((item) => (
+              <li key={item.href}>
+                <a
+                  id={`nav-${slug(item.label)}`}
+                  href={item.href}
+                  className="rounded-full px-3.5 py-2 text-sm font-medium text-white/65 transition hover:bg-white/10 hover:text-white"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <a id="nav-cta-contact" href="#contact" className="btn-primary hidden lg:inline-flex px-5! py-2.5!">
+            Start a Project →
+          </a>
+
+          <button
+            id="nav-menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="lg:hidden flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full hover:bg-white/10"
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+          >
+            <span className={`h-0.5 w-5 bg-white transition ${menuOpen ? 'translate-y-2 rotate-45' : ''}`} />
+            <span className={`h-0.5 w-5 bg-white transition ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`h-0.5 w-5 bg-white transition ${menuOpen ? '-translate-y-2 -rotate-45' : ''}`} />
+          </button>
+        </nav>
+
+        {menuOpen && (
+          <ul className="lg:hidden flex max-h-[75vh] flex-col gap-1 overflow-y-auto border-t border-white/10 p-3">
+            {AGENCY.nav.map((item) => (
+              <li key={item.href}>
+                <a
+                  id={`mobile-nav-${slug(item.label)}`}
+                  href={item.href}
+                  onClick={close}
+                  className="block rounded-xl px-4 py-3 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li className="pt-2">
+              <a id="mobile-nav-cta" href="#contact" onClick={close} className="btn-primary w-full">
+                Start a Project →
+              </a>
             </li>
-          ))}
-          <li className="pt-2">
-            <button
-              id="mobile-nav-cta"
-              onClick={() => handleNavClick('#contact')}
-              className="w-full px-5 py-3 text-sm font-semibold bg-gradient-to-r from-violet-600 to-cyan-600 text-white rounded-xl hover:opacity-90"
-            >
-              Start a Project →
-            </button>
-          </li>
-        </ul>
+          </ul>
+        )}
       </div>
     </header>
   );

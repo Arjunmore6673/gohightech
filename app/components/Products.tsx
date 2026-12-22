@@ -1,28 +1,16 @@
+import SectionHeader from './SectionHeader';
 import { AGENCY } from '@/data/agency';
 import { whatsappLink } from '@/app/lib/whatsapp';
 
 export default function Products() {
   return (
-    <section id="products" className="relative bg-[#0b0b16] py-24 lg:py-32 overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
+    <section id="products" className="relative border-y border-white/5 bg-[#0b0a14] py-24 lg:py-32 overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-600/15 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-14 lg:mb-20">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-300 text-sm font-medium mb-4">
-            Our Products
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-            We Don&apos;t Just Build Software.{' '}
-            <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-300 bg-clip-text text-transparent">
-              We Ship Our Own.
-            </span>
-          </h2>
-          <p className="max-w-2xl mx-auto text-white/50 text-lg">
-            Two full SaaS platforms, designed, built and run by our team. The same engineering goes into
-            every client project.
-          </p>
-        </div>
+      <div className="relative wrap">
+        <SectionHeader eyebrow="Our Products" title="We don’t just build software." accent="We ship our own.">
+          Two full SaaS platforms, designed, built and run by our team. The same engineering goes into every client project.
+        </SectionHeader>
 
         {/* Product showcases */}
         <div className="space-y-8 lg:space-y-10">
@@ -30,7 +18,7 @@ export default function Products() {
             <article
               key={p.id}
               id={`product-${p.id}`}
-              className={`group grid lg:grid-cols-5 gap-0 bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden hover:border-white/20 transition-all duration-300 hover:shadow-2xl ${p.glow}`}
+              className={`reveal card group grid lg:grid-cols-5 overflow-hidden rounded-[2rem]`}
             >
               {/* Visual panel */}
               <div
@@ -54,14 +42,14 @@ export default function Products() {
                   <div className="text-7xl mb-4 group-hover:scale-110 transition-transform duration-300 origin-left">
                     {p.icon}
                   </div>
-                  <h3 className="text-4xl lg:text-5xl font-black text-white tracking-tight">{p.name}</h3>
+                  <h3 className="font-display text-5xl lg:text-6xl font-extrabold text-white tracking-tight">{p.name}</h3>
                 </div>
                 <p className="relative mt-6 text-white/85 text-sm font-medium">{p.audience}</p>
               </div>
 
               {/* Details panel */}
               <div className="lg:col-span-3 p-8 lg:p-10 flex flex-col">
-                <p className={`text-xl lg:text-2xl font-bold text-white mb-3`}>{p.tagline}</p>
+                <p className={`text-xl lg:text-2xl font-display font-bold text-white mb-3`}>{p.tagline}</p>
                 <p className="text-white/55 leading-relaxed mb-7">{p.description}</p>
 
                 <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3 mb-8">
@@ -98,7 +86,7 @@ export default function Products() {
                     href={whatsappLink(`Hi goHighTech, I'd like a demo of ${p.name}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r ${p.color} text-white font-semibold text-sm hover:opacity-90 hover:scale-105 transition-all duration-200 shadow-lg ${p.glow}`}
+                    className={`btn-primary shrink-0`}
                   >
                     Book a Free Demo
                     <span aria-hidden="true">→</span>
@@ -114,7 +102,7 @@ export default function Products() {
           <p className="text-white/50 mb-4">Have a product idea of your own? We can build it the same way.</p>
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-white/85 font-semibold text-sm hover:bg-white/5 hover:border-white/30 transition-all duration-200"
+            className="btn-ghost"
           >
             Build My SaaS <span aria-hidden="true">→</span>
           </a>
